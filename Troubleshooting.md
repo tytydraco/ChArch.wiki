@@ -18,3 +18,18 @@ You need to remove each rootfs instance before you can remove the entire chroot 
 
 # Failed To Unmount
 ChArch tries to kill all of the rootfs instance processes before unmounting it. Sometimes, some processes remain and prevent an unmount. You can either try to enter the rootfs instance and kill the processes manually, or reboot your device to automatically kill every process and unmount everything.
+
+# Internet Failing To Connect
+You might need to add your non-root users to the net groups.
+
+1) Type `groups` and find the net related ones (`inet`, `net_raw`)
+
+If there are no net groups, add them manually to the top of `/etc/group`:
+
+```
+inet:x:3003:root
+net_raw:x:3004:root
+```
+
+2) `usermod -a -G inet <username>`
+3) `usermod -a -G net_raw <username>`
