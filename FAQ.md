@@ -1,18 +1,3 @@
-# Q: My non-root users can't use the internet!
-A: You might need to add your non-root users to the net groups.
-
-1) Type `groups` and find the net related ones (`inet`, `net_raw`)
-
-If there are no net groups, add them manually to the top of `/etc/group`:
-
-```
-inet:x:3003:root
-net_raw:x:3004:root
-```
-
-2) `usermod -a -G inet <username>`
-3) `usermod -a -G net_raw <username>`
-
 # Q: Where am I supposed to find rootfs tarballs?
 A: I wish there was a universal rootfs tarball hub, but there isn't. Each distro has their own page with their own supported architectures. Here are some common distro rootfs tarball links.
 
