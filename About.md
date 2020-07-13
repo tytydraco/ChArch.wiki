@@ -1,6 +1,3 @@
-# About
-This page is dedicated to explaining some basic points about ChArch.
-
 # Features
 - Low learning curve. Even Linux noobs will have an easy time with ChArch.
 - Portable. There is very little setup required, and you can take your rootfs instances with you on an external drive.
