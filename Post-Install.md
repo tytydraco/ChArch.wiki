@@ -1,4 +1,4 @@
-# Non-Root Users
+# Adding Non-Root Users
 1) Type `useradd -m <username>` to create a non-root user.
 2) Use `passwd <username>` to set the password for the new user.
 3) Login as your new user with `su - <username>`.
@@ -13,3 +13,55 @@ You can setup SSHD for wireless access to your chroot container from another dev
 5) Change `UsePam yes` to `#UsePam yes`
 6) To start the SSHD server, run `/usr/bin/sshd`
 7) On another machine, login using `ssh root@<android ip>` (default root password is `root`)
+
+# X11 VNC Server
+Use a VNC server to access a virtual display inside your rootfs instance.
+
+1) Install the essentials: `pacman -S xf86-video-dummy xorg xorg-xinit xorg-fonts-misc x11vnc`
+2) Install the desktop environment or window manager of your choice: `pacman -S i3 dmenu`
+3) Install a compositer if you want transparency effects: `pacman -S picom`
+4) Edit `/etc/X11/xorg.conf.d/10-headless.conf` and paste the contents below to configure your virtual display
+
+```
+Section "Monitor"
+        Identifier "dummy_monitor"
+        HorizSync 28.0-80.0
+        VertRefresh 48.0-75.0
+        Modeline "1920x1080" 172.80 1920 2040 2248 2576 1080 1081 1084 1118
+EndSection
+
+Section "Device"
+        Identifier "dummy_card"
+        VideoRam 256000
+        Driver "dummy"
+EndSection
+
+Section "Screen"
+        Identifier "dummy_screen"
+        Device "dummy_card"
+        Monitor "dummy_monitor"
+        SubSection "Display"
+        EndSubSection
+EndSection
+```
+Source: [Arch Xorg Wiki](https://wiki.archlinux.org/index.php/Xorg)
+
+5) Edit `~/vnc.sh` to create a script for easy VNC setup:
+
+```
+#!/bin/sh
+
+export DISPLAY=:0
+X &
+sleep 1
+i3 &
+picom -b &
+x11vnc -forever &
+```
+
+8) Make it executable with `chmod +x ~/vnc.sh`
+9) If you are using picom as your compositer, you'll need to disable vsync or else it will spit out and error. Create a new configuration with `cp /etc/xdg/picom.conf ~/.config/picom.conf`
+10) Edit `~/.config/picom.conf` and find the line that says `vsync = true;`, then change it to `false` instead.
+11) You'll probably want a graphical terminal emulator and maybe a browser. Type `pacman -S alacritty firefox` to get them
+12) Execute: `~/vnc.sh`
+13) Now open a VNC viewer on your host machine, and use `localhost:5900` as the address
