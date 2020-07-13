@@ -1,6 +1,6 @@
 Remember: If you are using a non-ARM device, you MUST specify a rootfs tarball URL. ARM devices are specifically supported by Arch Linux with a hardcoded URL pointing to the latest full rootfs tarball. Other architectures are not so lucky.
 
-## Basic
+# Basic
 This tutorial is for those who don't want to do any manual configuration, just a simple isolated chroot container. The default configuration is set to setup Arch Linux in either `/home/chroot/` or `/data/local/chroot/` depending if your host device is a Linux base or an Android base.
 
 Let's start!
@@ -35,7 +35,7 @@ This tutorial is for power users who would like to try a different Linux flavor 
 6) Let's practice cloning a rootfs instance. Type `cparch kali kali_bk` to backup your rootfs instance. This will take a while.
 7) Type `lsarch` to see your rootfs instances. You should see both your original `kali` instance and your `kali_bk` instance.
 
-## Sideloading
+# Sideloading
 If you have a custom rootfs tarball that you want to use, but don't want to specify a URL to `charch`, you can manually sideload a tarball.
 
 1) Navigate to your chroot container of choice. The default is `/home/chroot` for Linux and `/data/local/chroot/` for Android.
@@ -50,7 +50,7 @@ If your image is already extracted, or you'd like to sideload a premade rootfs, 
 2) Copy your extracted rootfs here (the final folder could look like `/home/chroot/custom/`).
 3) You can directly enter the rootfs using `charch -n <foldername>` (the command could look like `charch -n custom`).
 
-## (Android) Using External Drives
+# (Android) Using External Drives
 Some power users may prefer to keep their ChArch folder on a MicroSD card or a USB OTG flash drive. There are a few steps we need to take.
 
 1) First we need to figure out which device our external drive is on. With your drive unplugged, type `blkid` as root. Then plug in your drive, and type it again. You should see a new entry show up at the very bottom. It might look something like `/dev/block/sda`, or maybe `/dev/block/sdg`. Keep this path in your memory for later.
