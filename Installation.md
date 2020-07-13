@@ -2,7 +2,7 @@
 ## Option A) Path Install
 1) Navigate to a reliable directory of your choice
 2) `git clone https://github.com/tytydraco/ChArch ChArch`
-3) Add `export PATH="$PATH:</path/to/ChArch/>"` to an shell profile of your choice
+3) Add `export PATH="$PATH:</path/to/ChArch/>"` to a shell profile of your choice
 
 ## Option B) Direct Install
 In a root shell, type this comamnd to clone the latest ChArch shell commands into your `/usr/bin/` folder.
