@@ -1,4 +1,4 @@
-# User Configuration
+# Non-Root Users
 1) Type `useradd -m <username>` to create a non-root user.
 2) Use `passwd <username>` to set the password for the new user.
 3) Login as your new user with `su - <username>`.
