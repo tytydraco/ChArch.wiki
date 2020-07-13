@@ -51,21 +51,24 @@ Source: [Arch Xorg Wiki](https://wiki.archlinux.org/index.php/Xorg)
 ```
 #!/bin/sh
 
+if [ $EUID != 0 ]; then
+    sudo "$0" "$@"
+    exit $?
+fi
+
 export DISPLAY=:0
 X &
 sleep 1
+x11vnc -noshm -geometry 1280x720 -forever -defer 0 -wait 5 -nonap -noxdamage -threads &
 i3 &
 picom -b &
-x11vnc -noshm -forever -loop -defer 0 -wait 5 -nonap -noxdamage -threads &
 ```
 
 NOTE: For a custom resolution, add `-geometry <horizontal>X<vertical>` to the `x11vnc` options list. A lower resolution will typically be faster.
 
-NOTE: You will want to run this script as root.
-
 8) Make it executable with `chmod +x ~/vnc.sh`
-9) If you are using picom as your compositer, you'll need to disable vsync or else it will spit out and error. Create a new configuration with `cp /etc/xdg/picom.conf ~/.config/picom.conf`
-10) Edit `~/.config/picom.conf` and find the line that says `vsync = true;`, then change it to `false` instead.
+9) If you are using picom as your compositer, you'll need to disable vsync or else it will spit out and error. Create a new configuration with `cp /etc/xdg/picom.conf /root/.config/picom.conf`
+10) Edit `/root/.config/picom.conf` and find the line that says `vsync = true;`, then change it to `false` instead.
 11) You'll probably want a graphical terminal emulator and maybe a browser. Type `pacman -S alacritty firefox` to get them
 12) Execute: `~/vnc.sh`
 13) Now open a VNC viewer on your host machine, and use `localhost:5900` as the address
