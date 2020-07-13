@@ -56,7 +56,7 @@ X &
 sleep 1
 i3 &
 picom -b &
-x11vnc -forever &
+x11vnc -forever -loop -ncache -ncache_cr -defer 0 -wait 5 -nonap -noxdamage -threads &
 ```
 
 8) Make it executable with `chmod +x ~/vnc.sh`
