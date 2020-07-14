@@ -59,12 +59,14 @@ fi
 export DISPLAY=:0
 X &
 sleep 1
-x11vnc -noshm -geometry 1280x720 -forever -defer 0 -wait 5 -nonap -noxdamage -threads &
+x11vnc -geometry 1280x720 -forever -defer 0 -wait 5 -nonap -noxdamage -threads &
 i3 &
 picom -b &
 ```
 
-NOTE: For a custom resolution, add `-geometry <horizontal>X<vertical>` to the `x11vnc` options list. A lower resolution will typically be faster.
+NOTE: If your x11vnc fails with an error about `shmget`, add `-noshm` to the x11vnc command line.
+
+NOTE: For a custom resolution, add `-geometry <horizontal>X<vertical>` to the x11vnc options list. A lower resolution will typically be faster.
 
 8) Make it executable with `chmod +x ~/vnc.sh`
 9) If you are using picom as your compositer, you'll need to disable vsync or else it will spit out and error. Create a new configuration with `cp /etc/xdg/picom.conf /root/.config/picom.conf`
