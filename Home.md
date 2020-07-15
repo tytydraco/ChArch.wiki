@@ -6,4 +6,5 @@ The recommended way of getting started with ChArch is to follow the Wiki pages. 
 ### 3. [[Tutorials|Tutorials]]
 ### 4. [[Troubleshooting|Troubleshooting]]
 ### 5. [[Post Install|Post Install]]
-### 6. [[FAQ|FAQ]]
+### 6. [[Backups|Backups]]
+### 7. [[FAQ|FAQ]]
