@@ -12,5 +12,5 @@ A: Using the DNS from the host machine is unreliable, especially on Android, as 
 - Primary: `1.1.1.1`
 - Secondary: `1.0.0.1`
 
-# Q: (Android) Why is my `/data` partition suddenly mounted with `suid` and `exec`?
+# Q: Why is my partition suddenly mounted with `suid` and `exec`?
 A: ChArch remounts your chroot container root directory with `exec` and `suid` to allow chroot to function, and for `sudo` to work properly. `unarch` will **not** remount it with `nosuid` and `noexec`, since other chroot instances could be running at the time, and remounting the filesystem could break the running instance. Rebooting will remount with the default mount options.
