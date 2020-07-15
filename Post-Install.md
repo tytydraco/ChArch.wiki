@@ -74,3 +74,20 @@ NOTE: For a custom resolution, add `-geometry <horizontal>X<vertical>` to the x1
 11) You'll probably want a graphical terminal emulator and maybe a browser. Type `pacman -S alacritty firefox` to get them
 12) Execute: `~/vnc.sh`
 13) Now open a VNC viewer on your host machine, and use `localhost:5900` as the address
+
+# X11 Forwarding Over SSH
+Unlike VNC, which requires a separate dummy display driver and X server, X11 forwarding can use an existing X11 server.
+
+1) Edit `/etc/ssh/ssh_config` on the client computer; uncomment `# Host *` and change `# ForwardX11 no` to `ForwardX11 yes`
+2) Edit `/etc/ssh/sshd_config` inside the rootfs instance; change `#X11Forwarding no` to `X11Forwarding yes`
+3) Start SSHD inside the rootfs instance with `/usr/bin/sshd`
+4) On the client computer, connect to your server with `ssh -XYC root@<ip-address>`
+5) Start an X11 application, such as Alacritty or Firefox
+
+# Android X11 Server
+This is similar to X11 forwarding over SSH, except the X11 server is hosted from a standalone application. 
+
+1) Install [XServer XSDL](https://play.google.com/store/apps/details?id=x.org.server) on your Android device
+2) Enter your rootfs instance with `charch`
+3) Type `export DISPLAY=:0` and `export PULSE_SERVER=tcp:127.0.0.1:4713` to forward X11 and audio to the XServer app
+4) Start an X11 application, such as Alacritty or Firefox
