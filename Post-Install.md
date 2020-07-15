@@ -84,7 +84,7 @@ Unlike VNC, which requires a separate dummy display driver and X server, X11 for
 4) On the client computer, connect to your server with `ssh -XYC root@<ip-address>`
 5) Start an X11 application, such as Alacritty or Firefox
 
-# Android X11 Server
+# X11 Android Server
 This is similar to X11 forwarding over SSH, except the X11 server is hosted from a standalone application. 
 
 1) Install [XServer XSDL](https://play.google.com/store/apps/details?id=x.org.server) on your Android device
