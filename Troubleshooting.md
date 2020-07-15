@@ -25,8 +25,8 @@ Some Android kernels ship with a config called `CONFIG_ANDROID_PARANOID_NETWORK`
 Add these lines to the bottom of `/etc/group`:
 
 ```
-inet:x:3003:root
-net_raw:x:3004:root
+inet:x:3003:
+net_raw:x:3004:
 ```
 
 Then, add your root user to the net groups: `usermod -a -G inet,net_raw root`. If you have another user that needs to be added to the net groups, replace `root` with the name of that user.
