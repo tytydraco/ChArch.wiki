@@ -21,6 +21,6 @@ This backup option is ideal for users who are in the same situation as Option B,
 
 This backup option takes place inside the rootfs instance itself. If you are not already, enter the rootfs instance with `charch`. Then type the following command to create a backup:
 
-`tar cvpzf rootfs.tar.gz --exclude=/dev --exclude=/proc --exclude=/tmp --exclude=/sys /`
+`tar cvpzf rootfs.tar.gz --exclude=/dev --exclude=/proc --exclude=/tmp --exclude=/sys --exclude /rootfs.tar.gz /`
 
 The backup will most likely be in the root directory of your rootfs instance. Exit your rootfs instance, type `unarch` to unmount it, then copy `/home/chroot/rootfs/rootfs.tar.gz` to a safe place. Then proceed with the steps in Option B.
