@@ -11,7 +11,6 @@ If all goes well, you should be logged in as root in your Arch Linux instance. I
 2) The first thing you may want to do is update your packages. Type `pacman -Syu` and confirm your upgrades. If you are using the bootstrap rootfs tarball, this may not work as your pacman repositories are not setup. You will need to configure this manually.
 3) Once you are finished in your Arch Linux instance, type `exit` to return to your host terminal.
 4) You may want to unmount your host partitions from the Arch Linux instance. Type `unarch` to kill any running processes and proceed with the unmount. If you receive an error stating that the unmount failed, you may need to either manually kill any running processes in the Arch Linux instance, or reboot your host device to kill everything and unmount automatically.
-5) If you would like to remove your Arch Linux instance, type `rmarch` to completely remove it. If you are planning on following the next tutorials, skip this step.
 
 # Intermediate
 This tutorial is for users who are familiar with Linux syntax, and wish to experiment a bit with multiple chroot instances.
@@ -34,6 +33,9 @@ This tutorial is for power users who would like to try a different Linux flavor 
 5) Note that since you fetched a custom URL with `charch`, your backed-up tarball will be that of the distribution you last fetched. If you ever wish to return to the default Arch Linux tarball fetch, either type `rmarch -t` to remove the tarball entirely, or specify `-f` the next time you create a new rootfs instance with `charch` (i.e. `charch -f -n example`).
 6) Let's practice cloning a rootfs instance. Type `cparch kali kali_bk` to backup your rootfs instance. This will take a while.
 7) Type `lsarch` to see your rootfs instances. You should see both your original `kali` instance and your `kali_bk` instance.
+
+# Removal
+To remove a rootfs instance, simply type `rmarch`. If you want to specify a rootfs name, use `rmarch -n <name>`. To remove just the rootfs tarball, use `rmarch -t`. To remove your entire chroot container folder, type `rmarch -a` (NOTE: all rootfs instances must be removed prior to running this command).
 
 # Sideloading
 If you have a custom rootfs tarball that you want to use, but don't want to specify a URL to `charch`, you can manually sideload a tarball.
