@@ -1,5 +1,5 @@
-# Basic
-This tutorial is for those who don't want to do any manual configuration, just a simple isolated chroot container. The default configuration is set to setup Arch Linux in either `/home/chroot/` or `/data/local/chroot/` depending if your host device is Linux or Android.
+# Creation
+This tutorial is for those who don't want to do any manual configuration, just a simple isolated chroot container. Take a look at the options for ChArch with `charch -h` if you'd like to try more advanced configurations.
 
 Let's start!
 1) First, find the rootfs tarball of your choice for your desired distro. For this example, we will be using the ARM Arch Linux rootfs tarball from the [official mirrors](http://os.archlinuxarm.org/os/).
