@@ -1,7 +1,7 @@
 # Linux
 In a root shell, type this comamnd to clone the latest ChArch shell commands into your `/usr/bin/` folder.
 
-`curl -L https://gist.github.com/tytydraco/9646be559a9fac02b2e6aa1a1a99faaf/raw | sudo sh`
+`curl -L https://gist.github.com/tytydraco/9646be559a9fac02b2e6aa1a1a99faaf/raw | sh`
 
 # Linux External Drive
 You can install ChArch to an external drive (e.g. USB flash drive). This is beneficial for those who take their ChArch with them and do not want to install ChArch to the host machine.
