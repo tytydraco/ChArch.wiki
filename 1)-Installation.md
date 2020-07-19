@@ -8,7 +8,7 @@ You can install ChArch to an external drive (e.g. USB flash drive). This is bene
 
 Navigate to your external drive and type the following command:
 
-`curl https://gist.github.com/tytydraco/934b057d12c64f59fa81ea5b5d7b1840/raw > wrapper.sh`
+`curl -L -s https://gist.github.com/tytydraco/934b057d12c64f59fa81ea5b5d7b1840/raw > wrapper.sh`
 
 Now enter a root shell with `sudo su` or a similar command, and type `source wrapper.sh`. This will pull the latest ChArch repository locally, add the local scripts to your PATH, and alias the ChArch commands to use the external drive as the ChArch directory. Instead of typing `charch -d <path-to-external-drive> [OPTIONS]`, the wrapper only needs `charch [OPTIONS]`.
 
