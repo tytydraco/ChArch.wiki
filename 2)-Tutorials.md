@@ -11,7 +11,7 @@ Let's start!
 5) You may want to unmount your host partitions from the Arch Linux instance. Type `unarch` to kill any running processes and proceed with the unmount. If you receive an error stating that the unmount failed, you may need to either manually kill any running processes in the Arch Linux instance, or reboot your host device to kill everything and unmount automatically.
 
 # Removal
-To remove a rootfs instance, simply type `rmarch`. If you want to specify a rootfs name, use `rmarch -n <name>`. To remove just the rootfs tarball, use `rmarch -t`. To remove your entire chroot container folder, type `rmarch -a` (NOTE: all rootfs instances must be removed prior to running this command).
+To remove a rootfs instance, simply type `rmarch`. If you want to specify a rootfs name, use `rmarch <name>`. To remove just the rootfs tarball, use `rmarch -t`. To remove your entire chroot container folder, type `rmarch -a` (NOTE: all rootfs instances must be removed prior to running this command).
 
 # Sideloading
 If you have a custom rootfs tarball that you want to use, but don't want to specify a URL to `charch`, you can manually sideload a tarball.
@@ -19,14 +19,14 @@ If you have a custom rootfs tarball that you want to use, but don't want to spec
 1) Navigate to your chroot container of choice. The default is `/home/chroot` for Linux and `/data/local/chroot/` for Android.
 2) Remove any existing `rootfs.tar.gz` using `rmarch -t`.
 3) Copy your rootfs tarball to `rootfs.tar.gz` (the final file should look like `/home/chroot/rootfs.tar.gz`).
-4) Type `charch -c -n <name>` to create a rootfs instance called `name` that will use your custom tarball.
+4) Type `charch -c <name>` to create a rootfs instance called `name` that will use your custom tarball.
 5) Type `rmarch -t` to remove your custom tarball.
 
 If your image is already extracted, or you'd like to sideload a premade rootfs, you can follow these steps.
 
 1) Navigate to your chroot container of choice. The default is `/home/chroot` for Linux and `/data/local/chroot/` for Android.
 2) Copy your extracted rootfs here (the final folder could look like `/home/chroot/custom/`).
-3) You can directly enter the rootfs using `charch -n <foldername>` (the command could look like `charch -n custom`).
+3) You can directly enter the rootfs using `charch <foldername>` (the command could look like `charch custom`).
 
 # (Android) Using External Drives
 Some power users may prefer to keep their ChArch folder on a MicroSD card or a USB OTG flash drive. There are a few steps we need to take.
