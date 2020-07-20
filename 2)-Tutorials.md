@@ -8,10 +8,9 @@ Let's start!
 
 3) The first thing you may want to do is update your packages. Type `pacman -Syu` and confirm your upgrades. If you are using the bootstrap rootfs tarball, this may not work as your pacman repositories are not setup. You will need to configure this manually.
 4) Once you are finished in your Arch Linux instance, type `exit` to return to your host terminal.
-5) You may want to unmount your host partitions from the Arch Linux instance. Type `unarch` to kill any running processes and proceed with the unmount. If you receive an error stating that the unmount failed, you may need to either manually kill any running processes in the Arch Linux instance, or reboot your host device to kill everything and unmount automatically.
 
 # Removal
-To remove a rootfs instance, simply type `rmarch`. If you want to specify a rootfs name, use `rmarch <name>`. To remove just the rootfs tarball, use `rmarch -t`. To remove your entire chroot container folder, type `rmarch -a` (NOTE: all rootfs instances must be removed prior to running this command).
+To remove a rootfs instance, simply type `rmarch`. If you want to specify a rootfs name, use `rmarch <name>`. To remove just the rootfs tarball, use `rmarch -t`. To remove your entire chroot container folder, type `rmarch -a`.
 
 # Sideloading
 If you have a custom rootfs tarball that you want to use, but don't want to specify a URL to `charch`, you can manually sideload a tarball.
@@ -35,5 +34,4 @@ Some power users may prefer to keep their ChArch folder on a MicroSD card or a U
 2) For chroot to work, your drive must be formatted as a UNIX compatible filesystem. The most popular choices are `ext4` and `f2fs`. If your device kernel supports `f2fs`, I'd suggest using it since it is optimized for flash storage. However, if you are in need of compatibility (i.e. using this ChArch external drive on older devices), I'd suggest `ext4`, as all Android devices support it. Type `mkfs.ext4 -f /dev/block/***`, where `***` is specific to your device. Replace `mkfs.ext4` with `mkfs.f2fs` if you chose to use `f2fs` instead of `ext4`.
 3) Now, we need to mount the drive. Type `mount /dev/block/*** /mnt`, replacing `***` with the device specific hardware ID (obviously).
 4) Time to create your ChArch directory! Type `charch -n -d /mnt -u <url>`, similar to the steps in the tutorial. Note the `-d /mnt`, where `/mnt` is the path to your mounted external drive. ChArch commands will need a `-d` option if you want it to execute them with respect to an external drive.
-5) To unmount your rootfs instance, we'll use a similar process to Step #4. Type `unarch -d /mnt`.
 6) To unmount your external drive completely, we need to unmount it from the `/mnt` folder. Type `umount /mnt`.
