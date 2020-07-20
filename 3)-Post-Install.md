@@ -4,7 +4,7 @@
 3) Login as your new user with `su - <username>`.
 
 # SSH Server
-You can setup SSHD for wireless access to your chroot container from another device.
+You can setup SSHD for wireless access to your chroot container from another device. Note that you may want to specify `-k` to `charch` to keep your rootfs instance mounted, even after you exit the terminal.
 
 1) Create your SSH keys with `ssh-keygen -A`.
 2) Start editing the SSHD config with `nano /etc/ssh/sshd_config`.
