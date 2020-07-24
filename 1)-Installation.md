@@ -16,4 +16,4 @@ Now enter a root shell with `sudo su` or a similar command, and type `source wra
 Download the most recent Magisk Module release on the [releases](https://github.com/tytydraco/ChArch-Magisk-Module/releases) page and install the zip file as a Magisk Module.
 
 # Android (Non-Magisk)
-Clone the latest ChArch repository to a local directory on your Android device. Extract it and enter the new directory. Then, add it to your `PATH` variable with the following command: `export PATH="\`pwd\`:PATH"`.
+Clone the latest ChArch repository to a local directory on your Android device. Extract it and enter the new directory. Then, add it to your `PATH` variable with the following command: `export PATH="$PATH:$(pwd)"`.
