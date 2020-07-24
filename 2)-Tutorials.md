@@ -27,7 +27,7 @@ If your image is already extracted, or you'd like to sideload a premade rootfs, 
 2) Copy your extracted rootfs here (the final folder could look like `~/.charch/custom/`).
 3) You can directly enter the rootfs using `charch <foldername>` (the command could look like `charch custom`).
 
-# (Android) Using External Drives
+# Using External Drives
 Some power users may prefer to keep their ChArch folder on a MicroSD card or a USB OTG flash drive. There are a few steps we need to take.
 
 1) First we need to figure out which device our external drive is on. With your drive unplugged, type `blkid` as root. Then plug in your drive, and type it again. You should see a new entry show up at the very bottom. It might look something like `/dev/block/sda`, or maybe `/dev/block/sdg`. Keep this path in your memory for later.
