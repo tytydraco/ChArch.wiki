@@ -16,8 +16,8 @@ To remove a rootfs instance, simply type `rmarch`. If you want to specify a root
 If you have a custom rootfs tarball that you want to use, but don't want to specify a URL to `charch`, you can manually sideload a tarball.
 
 1) Navigate to your chroot container of choice. The default is `~/.charch` for Linux and `/data/local/.charch/` for Android.
-2) Remove any existing `rootfs.tar.gz` using `rmarch -t`.
-3) Copy your rootfs tarball to `rootfs.tar.gz` (the final file should look like `~/.charch/rootfs.tar.gz`).
+2) Remove any existing `rootfs` using `rmarch -t`.
+3) Copy your rootfs tarball to `rootfs` (the final file should look like `~/.charch/rootfs`).
 4) Type `charch -n <name>` to create a rootfs instance called `name` that will use your custom tarball.
 5) Type `rmarch -t` to remove your custom tarball.
 
