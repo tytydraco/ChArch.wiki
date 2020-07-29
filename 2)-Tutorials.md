@@ -4,7 +4,7 @@ This tutorial is for those who don't want to do any manual configuration, just a
 Let's start!
 1) First, find the rootfs tarball of your choice for your desired distro. For this example, we will be using the ARM Arch Linux rootfs tarball from the [official mirrors](http://os.archlinuxarm.org/os/).
 
-2) With root permissions, type `charch -n -u <url>`. For an aarch64 device, the command would look like `charch -n -u "http://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz"`. This will fetch the latest rootfs tarball from Arch Linux directly and automatically configure and enter it. If all goes well, you should be logged in as root in your Arch Linux instance. Note that on your next login, you will not need the `-n` or `-u` options, as your rootfs instance has already been created. If you get an error, head over to [issues](https://github.com/tytydraco/ChArch/issues) and provide a log to find help on fixing the bug.
+2) With root permissions, type `charch -n -u <url>`. For an aarch64 device, the command would look like `charch -n -u "http://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz"`. This will fetch the latest rootfs tarball from Arch Linux directly and automatically configure and enter it. If you have a custom rootfs tarball that you want to use, but don't want to specify a URL to `charch`, you can specify a tarball path. Type `charch -n -t <path> <name>` to create a rootfs instance called `name` that will use your custom tarball path. If all goes well, you should be logged in as root in your Arch Linux instance. Note that on your next login, you will not need the `-n` or `-u` options, as your rootfs instance has already been created. If you get an error, head over to [issues](https://github.com/tytydraco/ChArch/issues) and provide a log to find help on fixing the bug.
 
 3) The first thing you may want to do is update your packages. Type `pacman -Syu` and confirm your upgrades. If you are using the bootstrap rootfs tarball, this may not work as your pacman repositories are not setup. You will need to configure this manually.
 4) Once you are finished in your Arch Linux instance, type `exit` to return to your host terminal.
@@ -13,14 +13,6 @@ Let's start!
 To remove a rootfs instance, simply type `rmarch`. If you want to specify a rootfs name, use `rmarch <name>`. To remove just the rootfs tarball, use `rmarch -t`. To remove your entire chroot container folder, type `rmarch -a`.
 
 # Sideloading
-If you have a custom rootfs tarball that you want to use, but don't want to specify a URL to `charch`, you can manually sideload a tarball.
-
-1) Navigate to your chroot container of choice. The default is `~/charch` for Linux and `/data/local/charch/` for Android.
-2) Remove any existing `rootfs` using `rmarch -t`.
-3) Copy your rootfs tarball to `rootfs.tar` (the final file should look like `~/charch/rootfs.tar`).
-4) Type `charch -n <name>` to create a rootfs instance called `name` that will use your custom tarball.
-5) Type `rmarch -t` to remove your custom tarball.
-
 If your image is already extracted, or you'd like to sideload a premade rootfs, you can follow these steps.
 
 1) Navigate to your chroot container of choice. The default is `~/charch` for Linux and `/data/local/charch/` for Android.
