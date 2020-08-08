@@ -31,7 +31,7 @@ net_raw:x:3004:
 
 Then, add your root user to the net groups: `usermod -a -G inet,net_raw root`. If you have another user that needs to be added to the net groups, replace `root` with the name of that user.
 
-# `su: cannot open session: Error in service module`
+# su: cannot open session: Error in service module
 If you are using a RedHat Linux based distribution such as CentOS, Fedora, RHEL, openSUSE, etc., you may encounter this issue after your installation. This is due to a security measure in PAM disallowing you from logging in as superuser.
 
 Run `charch -c "/usr/bin/env su"`, assuming your rootfs instance is using the default name. If you are using a custom rootfs name, append it after the command (i.e. `charch -c "/usr/bin/env su" suse`)
