@@ -4,6 +4,7 @@ A: I wish there was a universal rootfs tarball hub, but there isn't. Each distro
 - [Arch Linux](http://fl.us.mirror.archlinuxarm.org/os/)
 - [Ubuntu](http://cdimage.ubuntu.com/ubuntu-base/releases/)
 - [CentOS](http://isoredirect.centos.org/altarch)
+- [OpenSUSE](http://download.opensuse.org/ports/aarch64/tumbleweed/images/)
 - [Kali Linux](https://build.nethunter.com/kalifs/kalifs-latest/)
 
 # Q: What is the default DNS?
