@@ -6,6 +6,8 @@ Let's start!
 
 2) With root permissions, type `charch -n -u <url>`. For an aarch64 device, the command would look like `charch -n -u "http://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz"`. This will fetch the latest rootfs tarball from Arch Linux directly and automatically configure and enter it. If you have a custom rootfs tarball that you want to use, but don't want to specify a URL to `charch`, you can specify a tarball path. Type `charch -n -t <path> <name>` to create a rootfs instance called `name` that will use your custom tarball path. If all goes well, you should be logged in as root in your Arch Linux instance. Note that on your next login, you will not need the `-n` or `-u` options, as your rootfs instance has already been created. If you get an error, head over to [issues](https://github.com/tytydraco/ChArch/issues) and provide a log to find help on fixing the bug.
 
+NOTE: For distributions that use pacman (Arch Linux), additional configuration is required. Edit /etc/pacman.conf, and comment out the line that says `CheckSpace`. Also, make sure to run `pacman-key --init && pacman-key --populate`.
+
 3) The first thing you may want to do is update your packages. Type `pacman -Syu` and confirm your upgrades. If you are using the bootstrap rootfs tarball, this may not work as your pacman repositories are not setup. You will need to configure this manually.
 4) Once you are finished in your Arch Linux instance, type `exit` to return to your host terminal.
 
