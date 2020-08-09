@@ -8,7 +8,7 @@ If you are not using an ARM based device, you need to specify a rootfs tarball U
 Sometimes, your tarball download may become corrupted. Try deleting the tarball and redownloading it: `rmarch -t`.
 
 # No Container
-You don't have a container in the default `/home/chroot/` or `/data/local/chroot/` directory. If you specified a different one with `charch -d`, make sure to specify it to most of the other ChArch commands as well.
+You don't have a container in the default `/home/chroot/` or `/data/unencrypted/charch/` directory. If you specified a different one with `charch -d`, make sure to specify it to most of the other ChArch commands as well.
 
 # No Instance
 You  don't have a rootfs instance with the default `rootfs` name. If you specified a different one with `charch -n`, make sure to specify it to most of the other ChArch commands as well.
