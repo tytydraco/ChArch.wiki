@@ -17,7 +17,7 @@ To remove a rootfs instance, simply type `rmarch`. If you want to specify a root
 # Sideloading
 If your image is already extracted, or you'd like to sideload a premade rootfs, you can follow these steps.
 
-1) Navigate to your chroot container of choice. The default is `~/charch` for Linux and `/data/local/charch/` for Android.
+1) Navigate to your chroot container of choice. The default is `~/charch` for Linux and `/data/unencrypted/charch/` for Android.
 2) Copy your extracted rootfs here (the final folder could look like `~/charch/custom/`).
 3) You can directly enter the rootfs using `charch <foldername>` (the command could look like `charch custom`).
 
