@@ -12,9 +12,9 @@ If you're sure you won't need your backup again, then type `rmarch -n <backup-na
 # Option B) External Backup
 This backup option is ideal for users planning on resetting their host system, or migrating a rootfs instance to a new device.
 
-The first step is to unmount your target rootfs instance: `unarch`. Then you should use your host's `tar` command to create a new rootfs tarball. For example: `tar cvpzf rootfs.tar.gz /home/chroot/rootfs/` (on Android devices, the default rootfs instance directory is `/data/unencrypted/charch/rootfs/`). Copy the newly created `rootfs.tar.gz` to a safe location.
+The first step is to unmount your target rootfs instance: `unarch`. Then you should use your host's `tar` command to create a new rootfs tarball. For example: `tar cvpzf rootfs.tar.gz ~/chroot/rootfs/` (on Android devices, the default rootfs instance directory is `/data/unencrypted/charch/rootfs/`). Copy the newly created `rootfs.tar.gz` to a safe location.
 
-To restore the backup rootfs tarball, copy it to `/home/chroot/rootfs.tar.gz`, overwriting the existing tarball if necessary. Then, type `charch`, which will create a new rootfs instance from the backup rootfs tarball.
+To restore the backup rootfs tarball, copy it to `~/chroot/rootfs.tar.gz`, overwriting the existing tarball if necessary. Then, type `charch`, which will create a new rootfs instance from the backup rootfs tarball.
 
 # Option C) Live Backup
 This backup option is ideal for users who are in the same situation as Option B, but lack a proper `tar` command on the host system.
@@ -23,4 +23,4 @@ This backup option takes place inside the rootfs instance itself. If you are not
 
 `tar cvpzf rootfs.tar.gz --exclude=/dev --exclude=/proc --exclude=/tmp --exclude=/sys --exclude=/rootfs.tar.gz /`
 
-The backup will most likely be in the root directory of your rootfs instance. Exit your rootfs instance, type `unarch` to unmount it, then copy `/home/chroot/rootfs/rootfs.tar.gz` to a safe place. Then proceed with the steps in Option B.
+The backup will most likely be in the root directory of your rootfs instance. Exit your rootfs instance, type `unarch` to unmount it, then copy `~/chroot/rootfs/rootfs.tar.gz` to a safe place. Then proceed with the steps in Option B.
