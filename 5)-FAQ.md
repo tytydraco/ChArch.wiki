@@ -15,3 +15,6 @@ A: Using the DNS from the host machine is unreliable, especially on Android, as 
 
 # Q: Why is my partition suddenly mounted with `suid` and `exec`?
 A: ChArch remounts your chroot container root directory with `exec` and `suid` to allow chroot to function, and for `sudo` to work properly. `unarch` will **not** remount it with `nosuid` and `noexec`, since other chroot instances could be running at the time, and remounting the filesystem could break the running instance. Rebooting will remount with the default mount options.
+
+# Q: Why are my rootfs instances unencrypted on Android?
+A: Some distributions of Linux such as openSUSE use PAM to revoke the existing keyrings from the host computer. On an encrypted disk, this breaks `su -l` and various subsystems.
