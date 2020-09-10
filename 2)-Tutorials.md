@@ -14,6 +14,9 @@ NOTE: For distributions that use pacman (Arch Linux), additional configuration i
 # Removal
 To remove a rootfs instance, simply type `rmarch`. If you want to specify a rootfs name, use `rmarch <name>`. To remove just the rootfs tarball, use `rmarch -t`. To remove your entire chroot container folder, type `rmarch -a`.
 
+# Entering
+Once you create your rootfs instance, enter it using the `charch` command. Type `charch -h` to view additional arguments that can be supplied.
+
 # Sideloading
 If your image is already extracted, or you'd like to sideload a premade rootfs, you can follow these steps.
 
