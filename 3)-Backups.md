@@ -14,7 +14,7 @@ This backup option is ideal for users planning on resetting their host system, o
 
 The first step is to unmount your target rootfs instance: `unarch`. Then you should use your host's `tar` command to create a new rootfs tarball. For example: `tar cvpzf rootfs.tar.gz ~/chroot/rootfs/` (on Android devices, the default rootfs instance directory is `/data/unencrypted/charch/rootfs/`). Copy the newly created `rootfs.tar.gz` to a safe location.
 
-To restore the backup rootfs tarball, copy it to `~/chroot/rootfs.tar.gz`, overwriting the existing tarball if necessary. Then, type `charch`, which will create a new rootfs instance from the backup rootfs tarball.
+To restore the backup rootfs tarball, copy it to `~/chroot/rootfs.tar.gz`, overwriting the existing tarball if necessary. Then, type `mkarch`, which will create a new rootfs instance from the backup rootfs tarball.
 
 # Option C) Live Backup
 This backup option is ideal for users who are in the same situation as Option B, but lack a proper `tar` command on the host system.
