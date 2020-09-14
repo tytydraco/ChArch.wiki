@@ -8,7 +8,7 @@ A: I wish there was a universal rootfs tarball hub, but there isn't. Each distro
 - [Kali Linux](https://build.nethunter.com/kalifs/kalifs-latest/)
 
 # Q: What is the default DNS?
-A: Using the DNS from the host machine is unreliable, especially on Android, as it is extremely volatile. The default DNS is from Cloudflare.
+A: Using the DNS from the host machine is unreliable, especially on Android, as it is extremely volatile. The `/etc/resolv.conf` is mounted from the host to the guest unless it does not exist on the host, in which the default DNS is Cloudflare.
 
 - Primary: `1.1.1.1`
 - Secondary: `1.0.0.1`
