@@ -1,7 +1,7 @@
 # Linux
-In a root shell, type this comamnd to clone the latest ChArch shell commands into your `/usr/bin/` folder.
+In a root shell, type this comamnd to clone the latest ChArch shell commands into your `/usr/bin/` folder. ChArch is compatible with both GNU Coreutils and BusyBox. Use GNU Coreutils often include more functionality, while BusyBox tools are smaller and are more common on embedded systems.
 
-`curl -L -s https://gist.github.com/tytydraco/9646be559a9fac02b2e6aa1a1a99faaf/raw | sh`
+`wget -O charch.sh https://git.io/JURn7 && bash charch.sh`
 
 # Android (Magisk Root)
 Download the most recent Magisk Module release on the [releases](https://github.com/tytydraco/ChArch-Magisk-Module/releases) page and install the zip file as a Magisk Module.
